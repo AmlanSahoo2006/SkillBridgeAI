@@ -1,0 +1,77 @@
+/* --- DARK THEME STYLES --- */
+
+/* Base Background and Text */
+body {
+    background-color: #1A202C; /* Deep Charcoal */
+    color: #E2E8F0; /* Light Gray Text */
+}
+
+/* Main Container and Box Shadows */
+.container {
+    background: #2D3748; /* Slightly Lighter Charcoal for content area */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); /* Stronger shadow for depth */
+}
+
+/* Headings and Subtitles */
+h1 {
+    color: #4A90E2; /* Main Blue remains bright */
+}
+
+p.subtitle {
+    color: #A0AEC0; /* Slightly muted light gray for subtitle */
+}
+
+/* Tabs */
+.tab-buttons {
+    border-bottom-color: #4A5568; /* Darker line for separation */
+}
+
+.tab-button {
+    color: #A0AEC0;
+}
+
+.tab-button.active {
+    color: #8CC4FF; /* Brighter blue for active tab text */
+    border-bottom-color: #4A90E2; /* Main blue highlight */
+}
+
+/* Input Fields and Textareas */
+.tab-content {
+    border: 1px solid #4A5568;
+}
+
+label {
+    color: #E2E8F0; /* Light text for labels */
+}
+
+textarea, input[type="file"] {
+    background-color: #1A202C; /* Same as body for input background */
+    border-color: #4A5568; /* Subtle border */
+    color: #E2E8F0;
+}
+
+/* Output Area */
+#output-area {
+    background-color: #1E2533; /* Very dark blue/charcoal for distinction */
+    border: 1px solid #4A5568;
+}
+
+#output-area h3 {
+    color: #8CC4FF; /* Brighter blue for output title */
+    border-bottom: 1px dashed #4A5568;
+}
+
+.loading {
+    color: #8CC4FF; /* Matches output title */
+}
+
+/* Submit Button remains the same (blue) for primary action consistency */
+button[type="submit"] {
+    /* Keep the original blue theme for calls to action */
+    background-color: #4A90E2; 
+    color: white;
+}
+
+button[type="submit"]:hover {
+    background-color: #357ABD;
+}

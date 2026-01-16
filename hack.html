@@ -1,0 +1,21 @@
+<!doctype html>
+<title>Gemini Math Solver</title>
+<h1>🧠 Gemini-Powered Math Solver</h1>
+
+<form method=post enctype=multipart/form-data>
+  <p>Upload a clear image of a math problem (e.g., JPEG, PNG):</p>
+  <input type=file name=file accept="image/*" required>
+  <input type=submit value=Solve>
+</form>
+
+{% if solution %}
+  <hr>
+  <h2>✅ Solution from Gemini</h2>
+  <div style="border: 1px solid #ccc; padding: 15px; background-color: #f9f9f9; white-space: pre-wrap;">
+    {{ solution }}
+  </div>
+  <p>
+    Note: Gemini's output may include LaTeX formatting, which would require a 
+    frontend library like MathJax to render correctly as an equation.
+  </p>
+{% endif %}

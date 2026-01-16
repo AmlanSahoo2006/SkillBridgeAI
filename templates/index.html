@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge - Gemini AI</title>
+    <link rel="stylesheet" href="dark-theme.css">
+    <style>
+       body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: radial-gradient(circle at top, #0f172a, #020617);
+    margin: 0;
+    padding: 20px;
+    color: #e5e7eb;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: #0b1220;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    border: 1px solid #1f2937;
+}
+
+h1 {
+    color: #60a5fa;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+p.subtitle {
+    text-align: center;
+    color: #9ca3af;
+    margin-bottom: 30px;
+}
+
+.tab-buttons {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #1f2937;
+}
+
+.tab-button {
+    background: none;
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    color: #9ca3af;
+    border-bottom: 3px solid transparent;
+    transition: all 0.25s ease;
+}
+
+.tab-button:hover {
+    color: #93c5fd;
+}
+
+.tab-button.active {
+    color: #60a5fa;
+    border-bottom-color: #60a5fa;
+    font-weight: 600;
+}
+
+.tab-content {
+    padding: 15px;
+    background: #020617;
+    border: 1px solid #1f2937;
+    border-radius: 10px;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 600;
+    color: #e5e7eb;
+}
+
+textarea,
+input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border: 1px solid #1f2937;
+    border-radius: 8px;
+    box-sizing: border-box;
+    resize: vertical;
+    background-color: #020617;
+    color: #e5e7eb;
+}
+
+textarea::placeholder {
+    color: #6b7280;
+}
+
+textarea:focus,
+input[type="file"]:focus {
+    outline: none;
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+}
+
+button#submit-btn {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: white;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 22px;
+    width: 100%;
+    font-size: 18px;
+    font-weight: 600;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button#submit-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 30px rgba(59, 130, 246, 0.4);
+}
+
+#output-area {
+    margin-top: 30px;
+    padding: 22px;
+    background-color: #020617;
+    border: 1px solid #1f2937;
+    border-radius: 12px;
+    min-height: 150px;
+}
+
+#output-area h3 {
+    color: #60a5fa;
+    border-bottom: 1px dashed #1f2937;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+.loading {
+    text-align: center;
+    color: #93c5fd;
+    font-style: italic;
+}
+
+.hidden {
+    display: none;
+}
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>✨ SkillBridge AI </h1>
+        <p class="subtitle">Leverage Gemini's reasoning and vision to find your perfect complementary teammate.</p>
+
+        <div class="tab-buttons">
+            <button class="tab-button active" onclick="showTab('multimodal', this)">🖼️ Code/Wireframe Analysis</button>
+            <button class="tab-button" onclick="showTab('pitch', this)">🗣️ Project Pitch Generator</button>
+        </div>
+
+        <div id="multimodal-content" class="tab-content">
+            <form id="multimodal-form" onsubmit="event.preventDefault(); submitForm('multimodal');">
+                <input type="hidden" name="analysis_type" value="multimodal">
+                
+                <label for="multimodal-text">Describe your project and existing skills:</label>
+                <textarea id="multimodal-text" name="text_input" rows="4" placeholder="Example: I'm a React developer building an e-commerce site. I have the basic product page done, but need help setting up payment processing and database models."></textarea>
+                
+                <label for="file-upload">Upload a File (Wireframe Screenshot or Code Block):</label>
+                <input type="file" id="file-upload" name="file_upload" accept=".png,.jpg,.jpeg,.html,.css,.py,.js">
+                
+                <button id="submit-multimodal" type="submit">Analyze </button>
+            </form>
+        </div>
+
+        <div id="pitch-content" class="tab-content hidden">
+            <form id="pitch-form" onsubmit="event.preventDefault(); submitForm('pitch');">
+                <input type="hidden" name="analysis_type" value="pitch">
+                
+                <label for="pitch-text">Answer these questions to generate your pitch:</label>
+                <textarea id="pitch-text" name="text_input" rows="6" placeholder="1. What is your project's main goal? (e.g., Help students swap textbooks)
+2. Who is your target user? (e.g., University students in the US)
+3. What have you built so far? (e.g., A basic Flask app with user authentication, but no listing feature)"></textarea>
+                
+                <button id="submit-pitch" type="submit">Generate 3-Sentence Pitch</button>
+            </form>
+        </div>
+
+        <div id="output-area">
+            <h3>AI Analysis Result</h3>
+            <p id="result-text">Your AI-generated analysis or pitch will appear here.</p>
+        </div>
+
+    </div>
+
+    <script>
+        function showTab(tabId, button) {
+            // Hide all tab content
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            // Deactivate all buttons
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            
+            // Show the selected tab content
+            document.getElementById(tabId + '-content').classList.remove('hidden');
+            // Activate the selected button
+            button.classList.add('active');
+            
+            // Clear the previous output
+            document.getElementById('result-text').innerHTML = 'Your AI-generated analysis or pitch will appear here.';
+            document.getElementById('output-area').querySelector('h3').textContent = (tabId === 'pitch' ? 'Generated Project Pitch' : 'AI Analysis Result');
+        }
+
+        async function submitForm(analysisType) {
+            const form = document.getElementById(analysisType + '-form');
+            const outputArea = document.getElementById('result-text');
+            const submitButton = document.getElementById('submit-multimodal') || document.getElementById('submit-pitch');
+
+            outputArea.innerHTML = '<p class="loading">Loading... Asking Gemini to perform the analysis.</p>';
+            submitButton.disabled = true;
+            submitButton.textContent = 'Analyzing...';
+
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch('/api/analyze', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Use marked.js or similar for proper markdown rendering if this were a production app.
+                    // For now, simple line breaks and markdown text will be displayed.
+                    outputArea.innerHTML = data.result.replace(/\n/g, '<br>');
+                    document.getElementById('output-area').querySelector('h3').textContent = (analysisType === 'pitch' ? 'Generated Project Pitch' : 'AI Analysis Result');
+                } else {
+                    outputArea.innerHTML = `<p style="color: red;">Error: ${data.error}</p>`;
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+                outputArea.innerHTML = `<p style="color: red;">Network Error: Could not connect to the Python backend.</p>`;
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = (analysisType === 'pitch' ? 'Generate 3-Sentence Pitch' : 'Analyze & Find Teammates');
+            }
+        }
+        
+        // Initialize the first tab on load
+        document.addEventListener('DOMContentLoaded', () => {
+             document.getElementById('multimodal-content').classList.remove('hidden');
+             document.querySelector('.tab-button').classList.add('active');
+        });
+    </script>
+
+</body>
+</html>
